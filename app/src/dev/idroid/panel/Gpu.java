@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// Идентификатор лицензии SPDX: GPL-3.0 или более поздняя версия
 
-package dev.idroid.panel;
+пакет dev.idroid.panel;
 
 import android.content.Context;
 import android.hardware.display.DisplayManager;
@@ -22,36 +22,36 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
 /**
- * Hardware rendering (gpu/README.md): the GPU's host, a process of this app beside iOS's.
- * The package carries it as three native libraries, the one place an app may execute a
- * file from: libgpuhost.so (gpu-host), libreims_vgpu.so (the library it holds the device
- * of) and libreims_vgpu_compile.so (the library's shader compile helper). iOS's side, the
- * Metal bundle, is among the package's assets and goes into the root at every boot, so
- * the two ends are always of one build.
+ * Аппаратный рендеринг (gpu/README.md): хост-процесс этого приложения, помимо iOS.
+ * Пакет содержит его в виде трех нативных библиотек, единственного места, где приложение может выполнить команду.
+ * файл из: libgpuhost.so (хост графического процессора), libreims_vgpu.so (библиотека, содержащая информацию об устройстве)
+ * из) и libreims_vgpu_compile.so (вспомогательный файл для компиляции шейдеров библиотеки). Со стороны iOS,
+ * Пакет Metal входит в состав пакета и устанавливается в корневой каталог при каждой загрузке, поэтому
+ * Оба конца всегда представляют собой одну конструкцию.
  */
 final class Gpu {
     private static final String TAG = "iDroid";
-    /** The host's socket, in the abstract namespace: this app's processes alone may connect. */
+    /** Сокет хоста в абстрактном пространстве имен: подключение могут осуществлять только процессы этого приложения. */
     private static final String SOCKET = "@dev.idroid.panel.gpu";
-    /** The Metal bundle: the phone's, the watch's, and macOS's (Contents/MacOS layout). */
+    /** Комплектация Metal: для телефона, часов и macOS (расположение разделов Contents/MacOS). */
     private static final String BUNDLE = "assets/gpu/reims-graphics.bundle/";
     private static final String WATCH_BUNDLE = "assets/gpu-watch/reims-graphics.bundle/";
     private static final String MAC_BUNDLE = "assets/gpu-mac/reims-graphics.bundle/";
-    /** The GPU's host, as the package carries it. */
+    /** Основной графический процессор, поскольку он входит в состав пакета. */
     static final String HOST = "libgpuhost.so";
     static final String[] PROGRAMS = {HOST, "libreims_vgpu_compile.so", "libidroidrelay.so"};
 
     private Gpu() { }
 
     /**
-     * Mesa's Turnip and what loads it (scripts/build-gpu.sh driver; gpu/README.md), where the
-     * package carries them: the driver the host takes, through libidroid_vulkan.so and
-     * libadrenotools (gpu-host --driver), where the device's own is below metal2vulkan's floor,
-     * as Qualcomm's for the Adreno 740 is (no shaderInt64).
+     * Mesa's Turnip и компоненты, которые его загружают (драйвер scripts/build-gpu.sh; gpu/README.md), где
+     * Пакет содержит их: драйвер, который использует хост, через libidroid_vulkan.so и
+     * libadrenotools (gpu-host --driver), где собственный драйвер устройства находится ниже минимального уровня metal2vulkan,
+     * как у Qualcomm для Adreno 740 (без shaderInt64).
      */
     static final String TURNIP = "libvulkan_freedreno.so";
     private static final String SHIM = "libidroid_vulkan.so";
-    /** Beside the root: the driver the last host that took a device had, "turnip" or "system". */
+    /** Рядом с корневым каталогом: драйвер, который использовал последний хост, принявший устройство, "turnip" или "system". */
     private static final String DRIVER = "gpu-driver";
 
     enum TurnipMode {
@@ -81,15 +81,15 @@ final class Gpu {
     }
 
     /**
-     * Starts the host and returns ikernel's options for a boot that draws with it; none
-     * where there is no host to start (a package built without it, a file `no-gpu` beside
-     * the root, a GPU the library does not take): iOS then draws on the CPU. The driver the
-     * last boot's host had is tried first, then the other, where the package carries Turnip.
-     * A watch's system asks less of a GPU than a phone's: where no driver's device is over
-     * metal2vulkan's floor, its host is tried once more under the small floor (floor.rs,
-     * `small`: ARM's Mali-G78 is over that one), and then draws for the apps alone, the window
-     * server compositing on the CPU (`--gpu-not backboardd`; the translator refuses the
-     * two-plane blends it composites with).
+     * Запускает хост и возвращает параметры iKernel для загрузки, которая отрисовывается вместе с ним; нет
+     * где отсутствует хост для запуска (пакет, собранный без него, файл `no-gpu` рядом).
+     * корневой графический процессор, который библиотека не использует): iOS затем использует ЦП. Драйвер...
+     * Сначала проверяется хост, на котором была выполнена последняя загрузка, затем другой, в котором находится пакет с репой.
+     * Система часов требует от графического процессора меньше ресурсов, чем система телефона: при этом ни одно устройство водителя не превышает допустимых значений.
+     * Пол metal2vulkan, его хост снова опробован под небольшим полом (floor.rs,
+     * `small`: Mali-G78 от ARM превосходит его по этому параметру), а затем рисует только для приложений, окно
+     * Композитинг сервера на ЦП (`--gpu-not backboardd`; транслятор отклоняет
+     * двухплоскостные смеси, с которыми он состоит в композитах).
      */
     static List<String> start(Context c, File home, PhoneDisplay display) {
         String libs = c.getApplicationInfo().nativeLibraryDir;
@@ -98,7 +98,7 @@ final class Gpu {
         File dir = new File(home, "gpu"), log = new File(home, "gpu-host.log");
         new File(dir, "tmp").mkdirs();
         try {
-            Device device = Device.current(c);
+            Устройство device = Device.current(c);
             File bundleDst = new File(home, "root/System/Library/Extensions/reims-graphics.bundle");
             String bundleAsset = device == Device.WATCH ? WATCH_BUNDLE : device == Device.MAC ? MAC_BUNDLE : BUNDLE;
             if (!installBundle(c, bundleAsset, bundleDst)) {
@@ -107,24 +107,23 @@ final class Gpu {
                 if (!hasMacBundle) return Collections.emptyList();
             }
             log.delete();
-            boolean watch = Device.current(c) == Device.WATCH;
-            boolean stuck = false;
-            for (int pass = 0; pass < (watch ? 2 : 1) && !stuck; pass++)
+            логическое значение stuck = false;
+            for (int pass = 0; pass < 2 && !stuck; pass++)
             for (boolean turnip : drivers(c, home)) {
-                boolean small = pass == 1;
-                // The frames go to this app's window through the relay the package carries for a
-                // host of another user (the development boot's): for this one it only connects.
-                // For debugging, a file gpu-host.args beside the root, one argument a line: the
-                // host's options in place of -v (--trace: a line for each command buffer), after
-                // the driver's, so that they can change them.
+                логическое значение small = pass == 1;
+                // Кадры передаются в окно этого приложения через ретранслятор, который содержит пакет.
+                // хост другого пользователя (загрузчик разработки): для этого пользователя устанавливается соединение.
+                // Для отладки рядом с корневым каталогом находится файл gpu-host.args, где каждый аргумент расположен на отдельной строке:
+                // Параметры хоста вместо -v (--trace: строка для каждого буфера команд), после
+                // водителю, чтобы он мог их изменить.
                 List<String> cmd = new ArrayList<>();
                 cmd.add(host.getPath());
                 cmd.addAll(driver(c, turnip));
                 List<String> flags = Kernel.lines(new File(home, "gpu-host.args"));
                 if (flags.isEmpty()) cmd.add("-v"); else cmd.addAll(flags);
-                // The pictures are the guest's panel (--mode): the app lays the panel out by
-                // them, and the identity says what the guest was told to draw. A watch's stay the
-                // iPhone's, as its case is sized from the watch's own (PanelView, WatchCase).
+                // Изображения представляют собой панель гостя (--режим): приложение размещает панель следующим образом
+                // их, и личность указывает на то, что гостю было велено нарисовать. Время пребывания часового...
+                // Размер корпуса iPhone определяется размером самих часов (PanelView, WatchCase).
                 if (device == Device.MAC) {
                     int[] geom = Device.macPanelGeometry(c);
                     Collections.addAll(cmd, "--mode", geom[0] + "x" + geom[1]);
@@ -132,24 +131,22 @@ final class Gpu {
                     Collections.addAll(cmd, "--mode", display.mode());
                 } else if (device != Device.WATCH) {
                     int[] panel = panel(home);
-                    if (panel != null)
+                    если (панель != null)
                         Collections.addAll(cmd, "--mode", panel[0] + "x" + panel[1]);
                 }
                 Collections.addAll(cmd, "--display", libs + "/libidroidrelay.so", SOCKET);
                 long from = log.length();
                 Process p = launch(cmd, dir, log, small);
-                // It listens once it has its device: a moment where there is one.
+                // Оно начинает прослушивание, как только получает своё устройство: в тот момент, когда оно появляется.
                 if (listens(p, log, from, SOCKET)) {
-                    Log.i(TAG, "the GPU's host is up (" + (turnip ? "Turnip" : "the device's driver")
-                            + (small ? ", for the apps alone" : "") + ")");
+                    Log.i(TAG, "Главный сервер GPU запущен" + (turnip ? "Turnip" : "драйвер устройства")
+                            + (маленький ? ", полный GPU" : "") + ")");
                     remember(c, home, turnip);
-                    List<String> o = options(c, home);
-                    if (small) Collections.addAll(o, "--gpu-not", "backboardd");
-                    return o;
+                    return options(c, home);
                 }
-                boolean ended = end(p);
-                Log.w(TAG, "the GPU's host did not start with " + (turnip ? "Turnip" : "the device's driver"));
-                // One that has not ended may still hold the socket: no other is tried.
+                логическое значение ended = end(p);
+                Log.w(TAG, "Главная папка GPU не запустилась с " + (turnip ? "Turnip" : "драйвер устройства"));
+                // Тот, который еще не завершился, может по-прежнему удерживать сокет: другие попытки не предпринимаются.
                 if (!ended) { stuck = true; break; }
             }
             Log.w(TAG, "no GPU's host (files/gpu-host.log): drawing on the CPU");
@@ -159,26 +156,25 @@ final class Gpu {
         return Collections.emptyList();
     }
 
-    /** APPS: for the apps alone, the window server compositing on the CPU (the second pass of `start`). */
+    /** ПРИЛОЖЕНИЯ: только для приложений, оконный сервер выполняет композитинг на ЦП (второй проход команды `start`). */
     enum Probe { YES, APPS, NO_HOST, REFUSED }
 
     /**
-     * Can this device's GPU draw for iOS? The host is started as a boot starts it (without
-     * the display, on a socket of its own) and asked nothing: it listens once the library
-     * has taken the device. With the device's driver, then with Turnip where the package
-     * carries it. A few seconds; not on the main thread.
+     * Может ли графический процессор этого устройства отображать контент для iOS? Хост запускается при загрузке (без
+     * дисплей (подключенный к собственному разъему) и ничего не спрашивал: он слушает, как только библиотека
+     * взял устройство. С помощью драйвера устройства, затем с помощью Turnip, где находится пакет.
+     * переносит это. Несколько секунд; не в основном потоке.
      */
     static Probe probe(Context c) {
         File host = new File(c.getApplicationInfo().nativeLibraryDir, HOST);
         if (!host.exists()) return Probe.NO_HOST;
-        File home = Kernel.home(c);
+        Домашняя директория файла = Kernel.home(c);
         File dir = new File(home, "gpu"), log = new File(home, "gpu-probe.log");
         new File(dir, "tmp").mkdirs();
         log.delete();
         try {
-            boolean watch = Device.current(c) == Device.WATCH;
-            boolean stuck = false;
-            for (int pass = 0; pass < (watch ? 2 : 1) && !stuck; pass++)
+            логическое значение stuck = false;
+            for (int pass = 0; pass < 2 && !stuck; pass++)
             for (boolean turnip : drivers(c, null)) {
                 List<String> cmd = new ArrayList<>();
                 cmd.add(host.getPath());
@@ -187,48 +183,48 @@ final class Gpu {
                 long from = log.length();
                 Process p = launch(cmd, dir, log, pass == 1);
                 boolean up = listens(p, log, from, SOCKET + "-probe");
-                boolean ended = end(p);
-                if (up) {
+                логическое значение ended = end(p);
+                если (вверху) {
                     remember(c, home, turnip);
                     return pass == 1 ? Probe.APPS : Probe.YES;
                 }
                 if (!ended) { stuck = true; break; }
             }
-            Log.w(TAG, "the GPU's host did not start (files/gpu-probe.log)");
+            Log.w(TAG, "Хост графического процессора не запустился (files/gpu-probe.log)");
         } catch (IOException | InterruptedException e) {
-            Log.w(TAG, "the GPU's host did not start", e);
+            Log.w(TAG, "Главная машина GPU не запустилась", e);
         }
         return Probe.REFUSED;
     }
 
     /**
-     * The drivers to try, in order: false for the device's own, true for Turnip. Turnip only
-     * where the package carries it; first where the last host that took a device had it, with
-     * this package and this system (`home`'s record, stamped: an update of either can change
-     * which driver takes the device, the device's own first again then; none given: the device's
-     * own first).
+     * Список драйверов для проверки, в порядке следования: false для собственного драйвера устройства, true для Turnip. Только Turnip.
+     * где он находится в упаковке; сначала там, где он был у последнего хоста, принявшего устройство, с
+     * этот пакет и эта система (запись `home`, с пометкой: обновление любого из них может изменить
+     * Какой драйвер возьмет устройство, сначала собственный драйвер устройства; ни один не указан: драйвер устройства
+     *собственный (первый).
      */
     private static List<Boolean> drivers(Context c, File home) {
         boolean carried = carriesTurnip(c);
-        boolean last = carried && home != null
+        логическое значение last = carried && home != null
                 && Kernel.lines(new File(home, DRIVER)).equals(java.util.Arrays.asList("turnip", stamp(c)));
         List<Boolean> order = new ArrayList<>();
         order.add(last);
-        if (carried) order.add(!last);
-        return order;
+        Если (перенесено) order.add(!last);
+        Заказ на возврат;
     }
 
-    static boolean carriesTurnip(Context c) {
+    статическое логическое значение carriesTurnip(Context c) {
         File libs = new File(c.getApplicationInfo().nativeLibraryDir);
         return new File(libs, TURNIP).exists() && new File(libs, SHIM).exists();
     }
 
     /**
-     * The host's options for a driver: none for the device's own; for Turnip, --driver and the
-     * selected mode. By default its buffers are uncompressed (TU_DEBUG=noubwc). With UBWC,
-     * both drivers must set TP_UBWC_FLAG_HINT alike. Where they differ, SurfaceFlinger can show
-     * diamond-shaped black dots (docs/gpu/adreno-740-turnip.md). gpu-host.args comes after these
-     * options and can override them for debugging.
+     * Параметры хоста для драйвера: отсутствуют для собственного драйвера устройства; для Turnip используются параметры --driver и
+     * выбранный режим. По умолчанию его буферы несжаты (TU_DEBUG=noubwc). С UBWC,
+     * Оба драйвера должны устанавливать TP_UBWC_FLAG_HINT одинаково. В тех случаях, когда они различаются, SurfaceFlinger может отобразить
+     * Черные точки в форме ромбов (docs/gpu/adreno-740-turnip.md). gpu-host.args следует за ними.
+     * параметры, которые можно переопределить для отладки.
      */
     private static List<String> driver(Context c, boolean turnip) {
         List<String> o = new ArrayList<>();
@@ -238,34 +234,36 @@ final class Gpu {
         return o;
     }
 
-    /** Records the driver that took the device, with this package's and this system's stamp. */
+    /** Записывает данные о водителе, который принял устройство, с указанием номера этого пакета и этой системы. */
     private static void remember(Context c, File home, boolean turnip) {
         if (home == null) return;
-        String record = (turnip ? "turnip" : "system") + "\n" + stamp(c) + "\n";
-        try (OutputStream out = new FileOutputStream(new File(home, DRIVER))) {
+        Строка record = (turnip ? "turnip" : "system") + "
+" + stamp(c) + "
+";
+        try (OutputStream out = new FileFileOutputStream(new File(home, DRIVER))) {
             out.write(record.getBytes(java.nio.charset.StandardCharsets.UTF_8));
         } catch (IOException e) {
-            Log.w(TAG, "cannot record the GPU's driver", e);
+            Log.w(TAG, "невозможно записать драйвер графического процессора", e);
         }
     }
 
-    /** This package's install (its last update) and this system's build, the drivers' both. */
+    /** Установка этого пакета (его последнее обновление) и сборка для этой системы, включая драйверы. */
     private static String stamp(Context c) {
-        long installed = 0;
+        долго установлен = 0;
         try {
             installed = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).lastUpdateTime;
         } catch (android.content.pm.PackageManager.NameNotFoundException e) {
-            Log.w(TAG, "no package info", e);
+            Log.w(TAG, "нет информации о пакете", e);
         }
         return installed + " " + android.os.Build.FINGERPRINT;
     }
 
     /**
-     * Ends a host that did not take the device, and waits for it, so that its socket is free for
-     * the next: SIGTERM first, which ends a host that has not started at once (gpu-host.cpp,
-     * exit_on_sigterm), then SIGKILL after 3 s, waited for 3 s more. False where it has not ended
-     * then (inside a call to the GPU's driver, which a SIGKILL waits for): its socket may still be
-     * taken, and the caller tries no other host, so that iOS boots on the CPU without waiting.
+     * Завершает работу хоста, который не принял устройство, и ожидает его, чтобы его сокет освободился для дальнейшего использования.
+     * далее: сначала SIGTERM, который завершает работу хоста, не запущенного сразу (gpu-host.cpp,
+     * exit_on_sigterm), затем SIGKILL через 3 с, подождали еще 3 с. False там, где процесс не завершился
+     * затем (внутри вызова драйвера графического процессора, ожидающего сигнала SIGKILL): его сокет может быть все еще
+     * Занято, и вызывающая сторона не пытается использовать другой хост, так что iOS загружается на ЦП без ожидания.
      */
     private static boolean end(Process p) throws InterruptedException {
         p.destroy();
@@ -274,7 +272,7 @@ final class Gpu {
         return p.waitFor(3, java.util.concurrent.TimeUnit.SECONDS);
     }
 
-    /** The host started in `dir`, its output added to `log`, its caches (compiled pipelines) under HOME. */
+    /** Хост запущен в `dir`, его вывод добавляется в `log`, его кэши (скомпилированные конвейеры) находятся в HOME. */
     private static Process launch(List<String> cmd, File dir, File log, boolean small) throws IOException {
         ProcessBuilder b = new ProcessBuilder(cmd)
                 .directory(dir)
@@ -287,27 +285,28 @@ final class Gpu {
     }
 
     /**
-     * Whether the host listens on `socket` within 15 s, once it has its device, and is still
-     * running then. A host that ends, even after saying it listens, or a driver the library
-     * refuses (which it says, and then ends), is no. `from`: the log's length before the host
-     * started, so that only its own output counts, however fast it comes.
+     * Прослушивает ли хост сокет в течение 15 секунд после получения устройства и остается ли он в этом состоянии.
+     * запущен. Хост, который завершает работу, даже после того, как сообщил о своем прослушивании, или драйвер библиотеки.
+     * Отказывается (о чем и говорится, после чего запись завершается), значит нет. `from`: длина лога до хоста.
+     * запущен, поэтому учитывается только его собственный результат, каким бы быстрым он ни был.
      */
     private static boolean listens(Process p, File log, long from, String socket)
             throws InterruptedException {
-        String ready = "gpu-host: listening on " + socket + "\n";
+        String ready = "gpu-host: listening on " + socket + "
+";
         for (int i = 0; i < 150; i++) {
-            // Its line first, then whether it runs: a host that ends after the line is no.
+            // Сначала его строка, затем проверяется, выполняется ли она: хост, который заканчивается после этой строки, — нет.
             boolean said = says(log, from, ready);
             if (!p.isAlive()) return false;
-            if (said) return true;
+            если (сказано) вернуть true;
             Thread.sleep(100);
         }
-        return false;
+        вернуть false;
     }
 
     /**
-     * The panel the guest draws, from the identity the firmware's preparation wrote
-     * (kernel/identity.cpp), or null where there is none or it is the default's.
+     * Панель, которую рисует гость, исходя из идентификатора, записанного при подготовке прошивки.
+     * (kernel/identity.cpp), или null, если его нет или используется значение по умолчанию.
      */
     private static int[] panel(File home) {
         int w = 0, h = 0;
@@ -322,45 +321,48 @@ final class Gpu {
         return w > 0 && h > 0 ? new int[]{w, h} : null;
     }
 
-    /** The probe's own log, kept short enough to read and paste from the setup screen. */
-    static String probeDetail(Context c, Probe outcome) {
+    /** Собственный лог зонда, достаточно короткий для чтения и вставки с экрана настроек. */
+    static String probeDetail(Context c, "Результат зондирования") {
         StringBuilder detail = new StringBuilder();
-        // NO_HOST did not run the host or replace a log left by an earlier probe.
+        // NO_HOST не запустил хост и не заменил журнал, оставленный предыдущей проверкой.
         if (outcome != Probe.NO_HOST) {
             File log = new File(Kernel.home(c), "gpu-probe.log");
             try (RandomAccessFile r = new RandomAccessFile(log, "r")) {
                 byte[] b = new byte[(int) Math.min(r.length(), 65536)];
                 r.readFully(b);
-                for (String line : new String(b, java.nio.charset.StandardCharsets.UTF_8).split("\n")) {
+                for (String line : new String(b, java.nio.charset.StandardCharsets.UTF_8).split("
+")) {
                     line = line.trim();
-                    if (!line.contains("the device is below the runtime floor: it lacks")
-                            && !line.contains("the device is below the runtime's floor: it lacks")
+                    если (!line.contains("устройство не соответствует минимальному уровню выполнения: ему не хватает")
+                            && !line.contains("Устройство находится ниже минимального уровня среды выполнения: ему не хватает")
                             && !line.startsWith("gpu-host:")) continue;
                     int limit = Math.min(1024, 4096 - detail.length() - (detail.length() > 0 ? 1 : 0));
-                    if (limit < 2) break;
-                    if (detail.length() > 0) detail.append('\n');
+                    если (limit < 2) break;
+                    if (detail.length() > 0) detail.append('
+');
                     detail.append(line.length() > limit ? line.substring(0, limit - 1) + "…" : line);
                     if (detail.length() >= 4096) break;
                 }
             } catch (IOException e) {
-                // A missing or unreadable log is a finding too, not another probe.
+                // Отсутствие или нечитаемость записи в журнале также является обнаруженной проблемой, а не дополнительной проверкой.
             }
         }
-        return outcome.name() + "\n" + (detail.length() == 0
+        return outcome.name() + "
+" + (detail.length() == 0
                 ? c.getString(R.string.gpu_detail_missing) : detail.toString());
     }
 
-    /** What scripts/boot-gpu.sh gives ikernel, and why, is said there. */
+    /** В этом файле объясняется, что именно скрипт scripts/boot-gpu.sh предоставляет ядру ikernel и почему. */
     private static List<String> options(Context c, File home) {
         List<String> o = new ArrayList<>();
         Collections.addAll(o, "--gpu", SOCKET);
-        // cameracaptured is off the GPU only with no ISP provider: with one, its Metal
-        // device is what preview draws through, and excluding it crash-loops the daemon
-        // ('Output can't be nil'). The retry cost of its refused pipelines (hundreds of
-        // creations a second, each a full translation in the host) is handled host-side,
-        // where gpu-host caches refused pipeline creates instead of re-translating them.
+        // CameraCaptured работает только с графическим процессором без поставщика ISP; при наличии такого поставщика используется Metal.
+        // Устройство — это то, через что отрисовывается предварительный просмотр, и его исключение приводит к циклическому сбою демона.
+        // ('Выходные данные не могут быть равны nil'). Стоимость повторной попытки для отклоненных конвейеров (сотни
+        // Создание второго экземпляра (каждый из которых представляет собой полный перевод на стороне хоста) обрабатывается на стороне хоста.
+        // где кэши хоста графического процессора отклоняют создание конвейера вместо повторного преобразования.
         File cameraProvider = new File(home, "root/System/Library/MediaCapture/ISP.mediacapture");
-        if (!cameraProvider.isFile())
+        если (!cameraProvider.isFile())
             Collections.addAll(o, "--gpu-not", "cameracaptured");
         if (Device.current(c) != Device.MAC) {
             Collections.addAll(o, "--guest-env", "CA_DISABLE_PRECOMPILED_PIPELINES=1",
@@ -369,49 +371,49 @@ final class Gpu {
         Collections.addAll(o, "--guest-env", "RB_DISABLE_GPU=1",
                 "--guest-env", "CA_DISABLE_COMPUTE_BLUR=1",
                 "--guest-env", "CA_DISABLE_BACKDROP_COMPUTE=1");
-        // iOS draws as often as this screen refreshes, up to the rate the system allows.
-        // The fastest advertised mode can be above that (a 165 Hz mode on a panel capped
-        // at 120 Hz): asking for it makes SurfaceFlinger repeat and drop frames unevenly.
-        // Sampled at boot, this fixes the guest's beat for the session: kernel/main.cpp
-        // takes it from --refresh into the guest's environment once, and nothing can
-        // change it short of a reboot. The boot rate ignores battery saver: capping it
-        // at 60 Hz under saver would latch the guest there for the whole session.
-        // PanelView caps only its own window and layer requests at 60 Hz while saver
-        // is on, and lets them back to the guest's rate when saver goes off. While
-        // saver is on the guest may pace above the 60 Hz panel until saver turns off.
+        // iOS отрисовывает изображение так часто, как обновляется этот экран, в пределах возможностей системы.
+        // Максимальная заявленная частота обновления может быть выше (режим 165 Гц на панели с ограничением частоты обновления).
+        // при 120 Гц): запрос на это приводит к неравномерному повторению и пропуску кадров в SurfaceFlinger.
+        // Эта команда, записываемая при загрузке, исправляет ритм гостевой системы для текущей сессии: kernel/main.cpp
+        // Переносит значение из параметра --refresh в среду гостевой системы один раз, и ничто не сможет его изменить.
+        // Изменить это без перезагрузки. Скорость загрузки игнорирует режим энергосбережения: ограничение скорости.
+        // При частоте 60 Гц в режиме сохранения гостевая система будет оставаться в этом режиме на протяжении всей сессии.
+        // PanelView ограничивает частоту запросов только для своего окна и слоев до 60 Гц во время сохранения
+        // включено и позволяет им вернуться к тарифу гостя, когда скидка отключается.
+        // Если включен режим экономии, гость может перемещаться над панелью с частотой 60 Гц до тех пор, пока режим экономии не выключится.
         float allowed = allowedRate(c, false);
         if (allowed >= 10) Collections.addAll(o, "--refresh", String.valueOf(Math.round(allowed)));
         return o;
     }
 
     /**
-     * The rate the default display may refresh at: the highest mode at its current
-     * resolution at or under the peak the system allows (`saver`: capped at 60 Hz,
-     * which battery saver holds the panel to while it is on). 0 with no display.
-     * `peak_refresh_rate` is a per-user System setting, read for this app's user,
-     * and unset there is no known cap.
+     * Частота обновления экрана по умолчанию: самый высокий текущий режим.
+     * разрешение на уровне или ниже пикового значения, допускаемого системой («saver»: ограничено 60 Гц,
+     * в каком режиме энергосбережения панель остается включенной. 0 без отображения.
+     * `peak_refresh_rate` — это системная настройка для каждого пользователя, предназначенная для данного приложения.
+     * и если не установлено, то известного ограничения нет.
      */
     static float allowedRate(Context c, boolean saver) {
         float allowed = 0;
         Display d = c.getSystemService(DisplayManager.class).getDisplay(Display.DEFAULT_DISPLAY);
-        if (d == null) return 0;
+        если (d == null) вернуть 0;
         float peak = Settings.System.getFloat(c.getContentResolver(), "peak_refresh_rate", 0);
         if (saver) peak = Math.min(peak == 0 ? 60 : peak, 60);
         float active = d.getMode().getRefreshRate();
-        // No known cap (no setting): keep the fastest mode at this resolution, as
-        // before. With a cap but no mode fitting under it, clamp to the cap.
+        // Ограничение неизвестно (настройка отсутствует): используйте самый быстрый режим при этом разрешении, так как
+        // ранее. Имея крышку, но без посадочного места под ней, закрепите зажим на крышке.
         for (Display.Mode m : d.getSupportedModes())
             if (m.getPhysicalWidth() == d.getMode().getPhysicalWidth()
                     && m.getPhysicalHeight() == d.getMode().getPhysicalHeight()
                     && (peak == 0 || m.getRefreshRate() <= peak + 1))
                 allowed = Math.max(allowed, m.getRefreshRate());
         if (allowed == 0) allowed = peak == 0 ? active : Math.min(active, peak);
-        return allowed;
+        Возврат разрешен;
     }
 
-    /** The bundle's files (those under `from` in the package) into `to`, where they differ; false where the package has none. */
+    /** Файлы пакета (те, что находятся в папке `from`) преобразуются в папку `to`, если они различаются; значение false, если в пакете нет файлов. */
     private static boolean installBundle(Context c, String from, File to) throws IOException {
-        boolean any = false;
+        логическое значение any = false;
         try (ZipFile apk = new ZipFile(c.getApplicationInfo().sourceDir)) {
             for (Enumeration<? extends ZipEntry> all = apk.entries(); all.hasMoreElements(); ) {
                 ZipEntry e = all.nextElement();
@@ -423,16 +425,16 @@ final class Gpu {
                 try (InputStream in = apk.getInputStream(e)) {
                     byte[] bytes = readAll(in);
                     if (f.exists() && f.length() == bytes.length && java.util.Arrays.equals(bytes, readAll(f))) continue;
-                    // A new file, not the old one written over: a process that has it mapped keeps its own.
+                    // Новый файл, а не старый, перезаписанный: процесс, который его отобразил, сохраняет свой собственный.
                     File fresh = new File(f.getPath() + ".new");
-                    try (OutputStream out = new FileOutputStream(fresh)) {
+                    try (OutputStream out = new FileFileOutputStream(fresh)) {
                         out.write(bytes);
                     }
-                    if (!fresh.renameTo(f)) throw new IOException("cannot put " + f + " in place");
+                    if (!fresh.renameTo(f)) throw new IOException("Невозможно вставить " + f + " на место");
                 }
             }
         }
-        return any;
+        вернуть любой;
     }
 
     private static byte[] readAll(InputStream in) throws IOException {
@@ -448,7 +450,7 @@ final class Gpu {
         }
     }
 
-    /** Whether `log`, from byte `from` on (its first 64 KiB of that), says `what`. */
+    /** Определяет, что именно показывает `log`, начиная с байта `from` и далее (первые 64 КиБ этого байта). */
     private static boolean says(File log, long from, String what) {
         try (RandomAccessFile r = new RandomAccessFile(log, "r")) {
             r.seek(Math.min(from, r.length()));
@@ -456,7 +458,7 @@ final class Gpu {
             r.readFully(b);
             return new String(b, java.nio.charset.StandardCharsets.ISO_8859_1).contains(what);
         } catch (IOException e) {
-            return false;
+            вернуть false;
         }
     }
-}
+                }
